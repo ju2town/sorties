@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorties autour de Peypin</title>
+<meta name="description" content="Agenda des sorties en famille autour de Peypin, actualisé chaque jour.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><link rel="icon" href="icone-192.png"><meta name="theme-color" content="#0b6480">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06202a);--ink:light-dark(#08303d,#e9f6f9);--soft:light-dark(#486873,#a5c4cd);--line:light-dark(#cfe0e5,#1d4553);--sea:light-dark(#0b6480,#0b5067);--panel:light-dark(#e4f3f7,#0c303d);--link:light-dark(#0b6480,#7fd3ec);--sun:#ffcb2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3,p{margin:0}a{color:var(--link)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0b6480;color:#fff;position:relative}
+header svg{display:block;width:100%;height:clamp(150px,24vw,250px)}
+header .w{position:absolute;inset:0 0 auto;padding-top:18px;color:#06303e}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700;max-width:9em}
+nav{background:var(--sea);position:sticky;top:0;z-index:3}
+#days{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+#days button{flex:1 0 82px;min-height:72px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;padding:6px 3px;line-height:1.2;font-size:13px}
+#days b{display:block;font-size:22px}
+#days [aria-pressed=true]{background:var(--sun);color:#08303d}
+</style>
+<header><svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#9fdcf0"/><stop offset="1" stop-color="#fff0c4"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#2aa5b8"/><stop offset="1" stop-color="#0b6480"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1200v250H0z"/><circle cx="790" cy="92" r="38" fill="#ffcb2e"/>
+<path fill="#b9d9dc" d="M380 172Q480 118 570 138T740 122Q840 92 920 142T1200 130v70H380z"/>
+<path fill="url(#m)" d="M0 170h1200v80H0z"/>
+<path fill="#f4efe2" d="M1200 40Q1130 34 1096 62L1050 74 1024 118 986 130 962 172 930 186H1200z"/><path fill="#cfd3c8" d="M1096 62l-10 44 18 26-22 54H1200V92l-50 22z"/><path fill="#3f7a55" d="M1200 40Q1130 34 1096 62q22-4 40 4t64-4zM1050 74q-16 14-26 44 20-8 34-30zM986 130q-14 12-24 42 18-10 30-30z"/>
+<path fill="#f4efe2" d="M0 158Q90 140 170 158L214 164 262 186 300 194H0z"/><path fill="#cfd3c8" d="M0 176l110-6 60 16 130 8H0z"/><path fill="#3f7a55" d="M0 158Q90 140 170 158q-50 4-80 0T0 166z"/>
+<path fill="#fff" d="M640 196V130q34 28 42 58zM632 192v-48q-22 22-28 44z"/><path fill="#08303d" d="M596 198h96q-8 16-22 16h-54q-14 0-20-16z"/>
+<path stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" d="M340 206h70M450 226h110M740 218h90M860 200h50M770 238h60M180 224h80"/></svg>
+<div class="w"><h1>Sorties autour de Peypin</h1></div></header>
+<nav aria-label="Jour"><div class="w" id="days"></div></nav>
+<style>
+#top{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end;padding-block:22px 14px}
+#top h2{font-size:clamp(26px,4vw,36px);line-height:1.1}
+#wx{color:var(--soft)}
+#tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+#tg{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px 18px}
+.t{min-height:44px;border:1px solid var(--line);border-radius:22px;background:none;padding:0 16px}
+.t[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;padding-bottom:36px}
+#list h3.g{grid-column:1/-1;font-size:20px;margin-top:10px}
+article{background:var(--panel);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+article.off{opacity:.6}
+.r{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.h{font-weight:700;font-size:18px}article h3{font-size:19px;line-height:1.2;font-weight:600}
+.f{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:none}
+.f svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;display:block;margin:auto}.f[aria-pressed=true] svg{fill:var(--sun);stroke:#b98a00}
+.p{color:var(--soft);font-size:15px}.pr{display:inline-block;background:var(--sun);color:#08303d;border-radius:6px;padding:1px 9px;font-weight:600;font-size:15px;align-self:start}
+.a{margin-top:auto;display:flex;gap:18px}.a a{min-height:44px;display:flex;align-items:center;font-weight:500}
+.x{margin-left:auto;min-height:44px;border:0;background:none;padding:0;color:var(--soft);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#un{position:fixed;inset:auto 16px 16px;margin:auto;max-width:420px;z-index:5;background:#08303d;color:#fff;border:1px solid #ffffff40;border-radius:12px;padding:6px 8px 6px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}#un[hidden]{display:none}
+#un button{flex:none;min-height:44px;border:0;background:none;color:var(--sun);font-weight:600;padding:0 10px}
+.none{grid-column:1/-1;background:var(--panel);border-radius:14px;padding:24px}
+#src{background:var(--sea);color:#fff;padding-block:32px}#src a{color:#fff}#src h2{font-size:26px;margin-bottom:10px}
+#src ul{columns:300px;padding:0;list-style:none;margin:16px 0 0}#src li{break-inside:avoid;padding:7px 0}
+#src p{max-width:68ch}
+@media(max-width:640px){#tools{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}#top{grid-template-columns:1fr}}
+</style>
+<main class="w"><div id="top"><div><h2 id="dt"></h2><p id="wx"></p></div><p id="n" role="status"></p></div>
+<div id="tools"><input id="q" type="search" placeholder="Chercher une sortie" aria-label="Chercher une sortie"><select id="com" aria-label="Commune"></select><select id="typ" aria-label="Type de sortie"></select></div>
+<div id="tg"><button class="t" id="cin">Cinéma</button><button class="t" id="far">Ajouter Allauch, Arles et les alentours</button><button class="t" id="fav">Mes favoris</button><button class="t" id="bin" hidden></button><button class="t" id="all" hidden>Tout remettre</button><button class="t" id="cp" hidden>Copier mon programme</button></div>
+<div id="list"></div><div id="un" hidden><span role="status" id="ut"></span><button id="ub">Annuler</button></div></main>
+<style>
+#gos{scroll-margin-top:92px;background:var(--panel);padding-block:32px}#gos h2{font-size:26px}#gos p{max-width:68ch}
+#gos ol{list-style:none;margin:14px 0;padding:0}#gos ol li{display:grid;grid-template-columns:130px 1fr;gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}#gos time{font-weight:700;font-size:18px}
+#gos .wd{display:block}#gos h3{font-size:20px;margin-top:22px}#gos ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px}
+</style>
+<section id="gos"><div class="w"><h2>Les prochains concerts de gospel</h2><p>Bouches-du-Rhône et Var. Les concerts passés disparaissent tout seuls.</p><ol id="gl"></ol><h3>Les groupes suivis</h3><ul>
+<li><b>Chœur Gospel Story</b><br>Par le Chœur du Sud. Chorales à Aubagne (jeudi 18h, centre Agora), Hyères et Marseille 8e. <a href="https://lechoeurgospelstory.fr/">Voir le site</a></li>
+<li><b>Divin' Gospel Music</b><br>Chorales à Aubagne (jeudi 19h, Pin Vert), Cabriès (mardi 19h) et Marseille. Tél. 06 09 24 37 52. <a href="https://www.divingospelmusic.fr/">Voir le site</a></li>
+<li><b>TGGG</b><br>Très Grand Groupe de Gospel, Aix. <a href="https://tggg.fr/">Voir le site</a></li>
+<li><b>Massilia Sounds Gospel</b><br>Marseille, en concert toute l'année. <a href="http://massilia-sounds-gospel.net/">Voir le site</a></li>
+</ul></div></section>
+<section id="src"><div class="w"><h2>D'où viennent ces informations</h2><p id="rel"></p><ul id="ul"></ul></div></section>
+<script>(async()=>{
+const p2=n=>String(n).padStart(2,'0'),iso=x=>x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()),t0=new Date();
+const J=[...Array(8)].map((_,j)=>new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+j)),I=J.map(iso);
+const lire=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw r.status;return r.json()};
+let A={sorties:[],gospel:[]},B={sorties:[],gospel:[]},err=false;
+try{A=await lire('selection.json')}catch(e){err=true}
+try{B=await lire('donnees.json')}catch(e){err=true}
+const R={Peypin:0,Cadolive:5,'La Destrousse':5,'La Bouilladisse':10,Auriol:10,Roquevaire:15,Fuveau:15,Aubagne:20,'Gémenos':25,'Aix-en-Provence':35,Cassis:35,'La Ciotat':35,'Saint-Cyr-sur-Mer':40,Allauch:20,Mimet:15,Peynier:25,'Les Pennes-Mirabeau':35,'Bouc-Bel-Air':30,'Cabriès':35,'Arles':75,'Les Baux-de-Provence':70,'Salon-de-Provence':50,Bandol:45,'Sanary-sur-Mer':50,'Six-Fours':55,"La Cadière-d'Azur":40,Vitrolles:45,'La Barben':55};
+const M=['Peypin','Fuveau','Auriol','La Destrousse','Roquevaire','Aix-en-Provence','Cassis','La Ciotat','Saint-Cyr-sur-Mer','La Bouilladisse','Aubagne','Gémenos','Sanary-sur-Mer','Bandol','Cadolive','Mimet'];
+// d : dates précises ; per : périodes [début, fin] ; sem : jours de la semaine (0 = dimanche) ; toujours : tous les jours
+const E=[...A.sorties,...B.sorties].map(e=>{const d=I.map((v,j)=>(e.toujours||e.sem?.includes(J[j].getDay())||e.d?.includes(v)||e.per?.some(q=>q[0]<=v&&v<=q[1]))?j:'').join('');const m=o=>Object.fromEntries(I.map((v,j)=>[j,o?.[v]]).filter(a=>a[1]));return{...e,d,o:m(e.o),y:m(e.y)}}).filter(e=>e.d);
+const S=[["Aix-en-Provence","https://www.aix.fr/agenda/","mairie"],["Aix-en-Provence","https://www.aixenprovencetourism.com/aix-en-provence-fete-noel/","office de tourisme"],["Aubagne","https://www.aubagne.fr/","mairie"],["Bambins de Marseille","https://bambinsdemarseille.fr/","agenda famille"],["Bandol","https://www.bandoltourisme.fr/mon-sejour/agenda-et-culture/tout-lagenda/","office de tourisme"],["Cadolive","https://www.tourisme-paysdaubagne.fr/preparer-son-sejour/agenda-sorties/marche-de-noel-de-cadolive-cadolive-fr-2968116/","office de tourisme du Pays d'Aubagne"],["Cassis","https://www.cassis.fr/agenda/la-patinoire-0","mairie"],["Cinéma CGR La Ciotat","https://www.cinefil.com/cinema/cgr-le-spot-la-ciotat-la-ciotat/programmation","horaires relayés par Cinefil"],["Cinéma Pathé Plan de Campagne","https://www.cinefil.com/cinema/pathe-plan-de-campagne-marseille/programmation","horaires relayés par Cinefil"],["DATAtourisme","https://www.data.gouv.fr/datasets/datatourisme-la-base-nationale-des-donnees-publiques-dinformation-touristique-en-open-data","événements des offices de tourisme, Licence Ouverte 2.0"],["Fuveau","https://www.fuveau-tourisme.com/","office de tourisme"],["Gémenos","https://www.mairie-gemenos.fr/","mairie"],["La Bouilladisse","https://www.ville-bouilladisse.com/","mairie"],["La Ciotat","https://www.destinationlaciotat.com/agenda/","office de tourisme"],["Mimet","https://www.mimet-tourisme.com/","office de tourisme"],["MyProvence","https://www.myprovence.fr/agenda/agenda-culturel?pg=2","agenda culturel des Bouches-du-Rhône"],["Peypin","https://www.peypin.fr/ca-bouge-a-peypin-","mairie"],["Que faire en famille","https://quefaireenfamille.com/","agenda famille"],["Roquevaire","https://ville-de-roquevaire.fr/evenements","mairie"],["Saint-Cyr-sur-Mer","https://www.saintcyrsurmer.fr/","mairie"],["Var Actu","https://www.varactu.fr/","agenda du Var"]];
+const $=i=>document.getElementById(i),z=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const hh=v=>{v%=24;let m=Math.round(v%1*60);return Math.floor(v)+'h'+(m?String(m).padStart(2,'0'):'')};
+const hr=(e,d)=>e.o[d]||e.h,ht=(e,d)=>{const h=hr(e,d);return e.y[d]||e.x||(h?(h[1]?hh(h[0])+'–'+hh(h[1]):hh(h[0])):e.auto?'Horaire sur la fiche':'Horaire à vérifier')};
+const now=new Date(),td=J.findIndex(d=>d.toDateString()===now.toDateString());
+let s={com:'',typ:'',q:'',far:false,fav:[],sup:[],sk:[]},only=false,bin=false,d=td<0?0:td;
+try{Object.assign(s,JSON.parse(localStorage.getItem('sorties-peypin')||'{}'))}catch(e){}
+delete s.free;if(!Array.isArray(s.fav))s.fav=[];if(!Array.isArray(s.sup))s.sup=[];if(!Array.isArray(s.sk))s.sk=[];
+// sk : ville + titre des sorties supprimées, pour qu'elles ne reviennent pas même si leur identifiant change
+const ky=e=>nm(e.c+' '+e.t).replace(/[^a-z0-9]+/g,' ').trim();
+for(const e of E){const a=s.sup.includes(e.i),c=s.sk.includes(ky(e));if(a&&!c)s.sk.push(ky(e));if(c&&!a)s.sup.push(e.i)}
+const save=()=>{try{localStorage.setItem('sorties-peypin',JSON.stringify(s))}catch(e){}};
+const full=x=>{const t=x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)};
+$('typ').innerHTML='<option value="">Tous les types</option>'+[...new Set(E.map(e=>e.k))].sort((a,b)=>a.localeCompare(b,'fr')).map(k=>`<option>${k}</option>`).join('');
+$('ul').innerHTML=S.map(x=>`<li><a href="${x[1]}">${z(x[0])}</a>, ${z(x[2])}</li>`).join('');
+const az=(a,b)=>a.localeCompare(b,'fr');
+const coms=()=>{const far=Object.keys(R).filter(c=>!M.includes(c));$('com').innerHTML='<option value="">'+(s.far?'Toutes les communes':'Vos '+M.length+' communes')+'</option>'+[...M,...(s.far?far:[])].sort(az).map(c=>`<option>${c}</option>`).join('');if(s.com&&!s.far&&!M.includes(s.com))s.com='';$('com').value=s.com};
+const card=(e,j)=>{const h=hr(e,j),off=j===td&&h&&h[1]&&now.getHours()+now.getMinutes()/60>h[1],on=s.fav.includes(e.i),m=R[e.c];
+return `<article class="${off?'off':''}"><div class="r"><p class="h">${z(ht(e,j))}${off?' (terminé)':''}</p><button class="f" data-f="${e.i}" aria-pressed="${on}" aria-label="Favori : ${z(e.t)}"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.400 6.400 20.400l1.100-6.300L3 9.700l6.200-.9z"/></svg></button></div><h3>${z(e.t)}</h3><p class="p">${z(e.c)}${m?', environ '+m+' min':', sur place'}<br>${z(e.l)}</p><span class="pr">${z(e.p)}</span>${e.n?`<p>${z(e.n)}</p>`:''}<div class="a">${/^https:|^http:/.test(e.u||'')?`<a href="${z(e.u.replace('{jour}',iso(J[j])))}">${e.k==='Cinéma'?'Voir les séances':'Source'}</a>`:''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.l+' '+e.c)}">Itinéraire</a><button class="x" data-x="${e.i}" aria-label="${bin?'Remettre':'Supprimer'} : ${z(e.t)}">${bin?'Remettre':'Supprimer'}</button></div></article>`};
+const srt=j=>(a,b)=>{const x=hr(a,j),y=hr(b,j);return az(a.c,b.c)||(x?x[0]:99)-(y?y[0]:99)};
+const pick=j=>{const q=nm(s.q.trim());return E.filter(e=>e.d.includes(j)&&!s.sup.includes(e.i)&&(only?s.fav.includes(e.i):(s.far||M.includes(e.c)||e.k==='Cinéma')&&(!s.com||e.c===s.com)&&(!s.typ||e.k===s.typ)&&(!q||nm([e.t,e.c,e.k,e.l,e.n].join(' ')).includes(q)))).sort(srt(j))};
+const draw=()=>{
+$('days').innerHTML=J.map((x,j)=>`<button data-d="${j}" aria-pressed="${!only&&!bin&&j===d}">${j===td?"Aujourd'hui":x.toLocaleDateString('fr-FR',{weekday:'short'})}<b>${x.getDate()}</b>${x.toLocaleDateString('fr-FR',{month:'short'})}</button>`).join('');
+$('cin').setAttribute('aria-pressed',!only&&!bin&&s.typ==='Cinéma');$('far').setAttribute('aria-pressed',s.far);$('fav').setAttribute('aria-pressed',only);$('fav').textContent='Mes favoris ('+E.filter(e=>s.fav.includes(e.i)).length+')';$('cp').hidden=!only||!s.fav.length;$('tools').style.display=only||bin?'none':'';
+const gone=E.filter(e=>s.sup.includes(e.i)).sort((a,b)=>az(a.c,b.c)||az(a.t,b.t));$('bin').hidden=!gone.length&&!bin;$('bin').textContent='Supprimées ('+gone.length+')';$('bin').setAttribute('aria-pressed',bin);$('all').hidden=!bin||!gone.length;
+if(bin){$('dt').textContent='Sorties supprimées';$('wx').textContent='Elles ne sont plus proposées, quel que soit le jour';$('n').textContent='';$('list').innerHTML=gone.map(e=>card(e,+e.d[0])).join('')||'<p class="none">Aucune sortie supprimée.</p>';return}
+if(only){$('dt').textContent='Mes favoris';$('wx').textContent='Jour par jour, chaque date où la sortie est possible';
+const g=J.map((x,j)=>[x,j,pick(j)]).filter(a=>a[2].length);$('n').textContent='';
+$('list').innerHTML=g.map(a=>`<h3 class="g">${full(a[0])}</h3>`+a[2].map(e=>card(e,a[1])).join('')).join('')||'<p class="none">Aucun favori. Touchez l\'étoile d\'une sortie pour la garder ici.</p>';return}
+const l=pick(d);$('dt').textContent=full(J[d]);$('wx').textContent=err?'Une partie des données n\'a pas pu être chargée.':'';$('n').textContent=l.length+(l.length>1?' sorties':' sortie');
+$('list').innerHTML=l.map((e,k)=>(k&&l[k-1].c===e.c?'':`<h3 class="g">${z(e.c)}</h3>`)+card(e,d)).join('')||`<p class="none">${s.com==='Roquevaire'?'Aucun événement trouvé à Roquevaire pour ces dates.':'Rien pour ces critères ce jour-là.'} Changez de jour, retirez un filtre ou ajoutez les alentours.</p>`;
+if(s.typ==='Gospel'||/gospel|ch(oe|œ)ur|divin|tggg|massilia/.test(nm(s.q)))$('list').innerHTML+='<p class="none">Concerts à venir du Chœur Gospel Story, de Divin\' Gospel Music et des autres groupes : <a href="#gos">voir la rubrique gospel</a>.</p>'};
+$('days').onclick=e=>{const x=e.target.closest('[data-d]');if(x){d=+x.dataset.d;only=bin=false;draw();$('days').children[d].focus({preventScroll:true})}};
+$('com').onchange=e=>{s.com=e.target.value;save();draw()};$('typ').onchange=e=>{s.typ=e.target.value;save();draw()};
+$('q').oninput=e=>{s.q=e.target.value;save();draw()};
+$('cin').onclick=()=>{const w=only||bin;only=bin=false;s.typ=!w&&s.typ==='Cinéma'?'':'Cinéma';$('typ').value=s.typ;if(s.typ)$('com').value=s.com='';save();draw()};$('far').onclick=()=>{s.far=!s.far;coms();save();draw()};$('fav').onclick=()=>{only=!only;bin=false;draw()};
+$('bin').onclick=()=>{bin=!bin;only=false;draw()};$('all').onclick=()=>{s.sup=[];s.sk=[];bin=false;$('un').hidden=true;save();draw();$('dt').scrollIntoView({block:'center'})};
+let old,tm;$('ub').onclick=()=>{[s.sup,s.fav,s.sk]=old;$('un').hidden=true;save();draw()};
+$('list').onclick=e=>{const k=e.target.closest('[data-x]');if(k){const i=k.dataset.x,ev=E.find(a=>a.i===i),n=[...document.querySelectorAll('[data-x]')].indexOf(k);
+if(bin){s.sup=s.sup.filter(a=>a!==i);s.sk=s.sk.filter(a=>a!==ky(ev));$('un').hidden=true}else{old=[s.sup,s.fav,s.sk];s.sup=[...s.sup,i];s.sk=[...s.sk,ky(ev)];s.fav=s.fav.filter(a=>a!==i);$('un').hidden=false;$('ut').textContent='Supprimée pour tous les jours : '+ev.t;clearTimeout(tm);tm=setTimeout(()=>$('un').hidden=true,8000)}
+save();draw();const l=document.querySelectorAll('[data-x]');l[Math.min(n,l.length-1)]?.focus({preventScroll:true});return}
+const x=e.target.closest('[data-f]');if(!x)return;const i=x.dataset.f;s.fav=s.fav.includes(i)?s.fav.filter(a=>a!==i):[...s.fav,i];save();draw();document.querySelector(`[data-f="${i}"]`)?.focus({preventScroll:true})};
+$('cp').onclick=async()=>{const t=J.map((x,j)=>{const l=pick(j);return l.length?full(x)+'\n'+l.map(e=>`- ${ht(e,j)} : ${e.t}, ${e.l}, ${e.c} (${e.p})`).join('\n'):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('cp').textContent='Programme copié'}catch(e){$('cp').textContent='Copie impossible ici'}setTimeout(()=>$('cp').textContent='Copier mon programme',2000)};
+const GO=[...A.gospel,...(B.gospel||[])].filter(x=>(x.fin||x.d)>=I[0]).sort((a,b)=>a.d.localeCompare(b.d));
+const dl=v=>{const[y,m,j]=v.split('-');return new Date(y,m-1,j)},dm=(v,o)=>dl(v).toLocaleDateString('fr-FR',o);
+$('gl').innerHTML=GO.map(x=>{const f=x.fin&&x.fin!==x.d,mm=f&&x.d.slice(0,7)===x.fin.slice(0,7);const t=f?dm(x.d,mm?{day:'numeric'}:{day:'numeric',month:'long'})+' au '+dm(x.fin,{day:'numeric',month:'long'}):dm(x.d,{day:'numeric',month:'long'});return `<li><time datetime="${z(x.d)}"${f?` data-fin="${z(x.fin)}"`:''}>${z(t)}</time><div><b>${z(x.g)}</b>, ${z(x.n)} ${/^https?:/.test(x.u||'')?`<a href="${z(x.u)}">Source</a>`:''}</div></li>`}).join('')||'<li>Aucun concert annoncé pour le moment.</li>';
+const vieux=B.maj?Math.floor((Date.now()-new Date(B.maj))/864e5):0;
+$('rel').textContent=(B.maj?'Événements des offices de tourisme actualisés le '+new Date(B.maj).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. ':'')+(vieux>=3?'Attention, la mise à jour automatique semble arrêtée. ':'')+'Les horaires peuvent changer : ouvrez la source ou téléphonez avant de partir. Les temps de route depuis Peypin sont estimés, sans trafic.';
+// jour de la semaine des concerts de gospel, calculé depuis datetime (et data-fin pour une période)
+const wd=v=>{const[y,m,j]=v.split('-');return new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long'})};
+document.querySelectorAll('#gos time').forEach(t=>{if(/di\b|dimanche/i.test(t.textContent))return;const a=wd(t.dateTime),f=t.dataset.fin,x=document.createElement('span');x.className='wd';x.textContent=a[0].toUpperCase()+a.slice(1)+(f?' au '+wd(f):'')+' ';t.prepend(x)});
+coms();$('typ').value=s.typ;if($('typ').value!==s.typ)$('typ').value=s.typ='';$('q').value=s.q;draw();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// au retour sur l'application un autre jour ou après une heure, on recharge
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t0>36e5)location.reload()});
+})()</script></body></html>
